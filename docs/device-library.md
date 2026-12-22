@@ -286,16 +286,11 @@ default (10 minutes, say) for periodic ones. An empty `event_driven_keys` — a
 failed or empty library load — classifies everything as periodic rather than
 pinning every device to never-expire.
 
-!!! warning "The classification is per field key, not per model"
+!!! warning "Omitting `model` ignores model-scoped entries"
 
-    `event_driven_field_keys` returns bare field keys, and `is_event_driven`
-    matches on them with no model. A **model-scoped** entry that is
-    `event_driven: true` or `platform: event` therefore marks that field
-    event-driven for *every* model that emits it. For a generic name such as
-    `state`, `event` or `water`, that pins unrelated periodic devices (TPMS,
-    thermostats, temperature probes) to never-expire. Only flag a model-scoped
-    field event-driven when no other decoder emits that key; `security.yaml`
-    leaves its generic fields periodic for this reason.
+    Without `model`, a device whose only event-driven field is model-scoped
+    (SimpliSafe's `state`, for example) is classified as periodic and expires
+    between transmissions.
 
 Diagnostic fields such as `battery_ok` do not decide the class on their own: if a
 device *also* has an event-driven field, the whole device is event-driven, so its
@@ -438,14 +433,30 @@ entity cannot be recategorized by the person running it. Weight the two
 accordingly when choosing a default: see the security-sensor loop bits in
 `binary_states.yaml` for the worked case.
 
+### SimpliSafe: contacts, key fobs and keypads
+
+- **Door and window sensors** (`SimpliSafe-Sensor`) get an opening binary sensor
+  from `state`: `1` is open, `2` is closed.
+- **Key fobs show up as a contact too.** They transmit under the same model, with
+  nothing to tell them apart: *panic* reads as open, *arm away* as closed, and
+  *alarm off* (`state: 3`) as unknown. Disable that entity if you don't want it.
+- **Any other `state` value is unknown**, since it is neither open nor closed.
+- **Keypads (`SimpliSafe-Keypad`) get no entity for what they send.** Their only
+  payload field, `extradata`, carries the disarm PIN in plain text whenever
+  someone types it, so the library skips the field and a user override cannot map
+  it. This also means arm and panic presses on the keypad are not available. The
+  PIN is still visible in rtl_433's own output.
+
 ## The skip-keys file
 
 `_skip_keys.yaml` lists fields that must never produce an entity — device
 identity (`model`, `id`, `channel`, `subtype`, `type`, and SCMplus's duplicate
 `EndpointID`), message bookkeeping (`mic`, `mod`, `sequence_num`,
-`message_type`, `exception`, `raw_msg`, Interlogix's `raw_message`, SCMplus's
-`PacketCRC`), and the secondary radio-tuning fields (`freq1`, `freq2`, `protocol`). The primary per-event `freq` is **not** skipped — it is
-mapped in `misc.yaml` to a diagnostic Frequency sensor (disabled by default)
+`seq`, `message_type`, `exception`, `raw_msg`, Interlogix's `raw_message`,
+SCMplus's `PacketCRC`), SimpliSafe's `extradata` (it can contain the
+[keypad PIN](#simplisafe-contacts-key-fobs-and-keypads)), and the secondary
+radio-tuning fields (`freq1`, `freq2`, `protocol`). The primary per-event `freq`
+is **not** skipped — it is mapped in `misc.yaml` to a diagnostic Frequency sensor (disabled by default)
 alongside `rssi`, `snr`, and `noise`:
 
 ```yaml
@@ -542,7 +553,7 @@ pyrtl_433/library/data/
 ├── power_electrical.yaml   # power, energy, current, voltage, consumption
 ├── pressure.yaml           # barometric pressure
 ├── rain.yaml               # rain total / rate
-├── security.yaml           # model-scoped: Kerui, Interlogix, Yale HSA
+├── security.yaml           # model-scoped: Kerui, Interlogix, Yale HSA, SimpliSafe
 ├── temperature.yaml        # temperature variants
 └── wind.yaml               # wind speed / gust / direction
 ```

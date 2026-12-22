@@ -1,0 +1,77 @@
+[
+  {
+    "time": "@0.041716s",
+    "model": "SimpliSafe-Sensor",
+    "id": "1JV7T",
+    "seq": 197,
+    "state": 1,
+    "extradata": "Contact Open"
+  },
+  {
+    "time": "@0.040700s",
+    "model": "SimpliSafe-Sensor",
+    "id": "1JV7T",
+    "seq": 85,
+    "state": 2,
+    "extradata": "Contact Closed"
+  },
+  {
+    "time": "@0.044792s",
+    "model": "SimpliSafe-Sensor",
+    "id": "1M38R",
+    "seq": 82,
+    "state": 2,
+    "extradata": "Contact Closed"
+  },
+  {
+    "time": "@0.043776s",
+    "model": "SimpliSafe-Sensor",
+    "id": "1M38R",
+    "seq": 98,
+    "state": 1,
+    "extradata": "Contact Open"
+  },
+  {
+    "time": "@0.044792s",
+    "model": "SimpliSafe-Sensor",
+    "id": "1M38R",
+    "seq": 66,
+    "state": 3,
+    "extradata": "Alarm Off"
+  },
+  {
+    "time": "@0.258284s",
+    "model": "SimpliSafe-Keypad",
+    "id": "1JZAG",
+    "seq": 32,
+    "extradata": "Arm System - Away"
+  },
+  {
+    "time": "@0.258384s",
+    "model": "SimpliSafe-Keypad",
+    "id": "1JZAG",
+    "seq": 35,
+    "extradata": "Arm System - Home"
+  },
+  {
+    "time": "@0.258276s",
+    "model": "SimpliSafe-Keypad",
+    "id": "1JZAG",
+    "seq": 34,
+    "extradata": "Keypad Panic Button"
+  },
+  {
+    "time": "@0.257348s",
+    "model": "SimpliSafe-Keypad",
+    "id": "1JZAG",
+    "seq": 33,
+    "extradata": "Keypad Menu Button"
+  },
+  {
+    "time": "@0.211288s",
+    "model": "SimpliSafe-Keypad",
+    "id": "1JZAG",
+    "seq": 32,
+    "extradata": "Disarm Pin: 1234"
+  }
+]
