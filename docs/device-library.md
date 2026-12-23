@@ -551,7 +551,7 @@ pyrtl_433/library/data/
 ├── light_uv.yaml           # illuminance, UV
 ├── misc.yaml               # battery %, timestamp, signal, lightning
 ├── power_electrical.yaml   # power, energy, current, voltage, consumption
-├── pressure.yaml           # barometric pressure
+├── pressure.yaml           # barometric and tyre pressure
 ├── rain.yaml               # rain total / rate
 ├── security.yaml           # model-scoped: Kerui, Interlogix, Yale HSA, SimpliSafe
 ├── temperature.yaml        # temperature variants
@@ -587,6 +587,12 @@ library instead of the packaged one; the schema is identical.
        mapping. Leave `unit_of_measurement` / `state_class` `null`.
      - Choose a short, **stable** `object_suffix`, unique among the fields a
        single device emits.
+     - If the key ends in a unit rtl_433 converts (`_C`, `_F`, `_km_h`, `_m_s`,
+       `_mi_h`, `_mm`, `_in`, `_hPa`, `_inHg`, `_kPa`, `_PSI`), add the other
+       spelling too. rtl_433's `-C customary` / `-C si` option renames the key
+       along with the value (`temperature_1_C` arrives as `temperature_1_F`), so
+       a mapping for only one spelling loses the sensor in the other mode.
+       `tests/test_library_units.py` fails until both exist.
 4. **Add a fixture** under `tests/fixtures/` with a real event from your device.
    `tests/test_fixture_coverage.py` sweeps every fixture and fails if any field
    in it has no descriptor and no skip-key entry, so a fixture is what proves

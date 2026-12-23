@@ -58,3 +58,179 @@ temperature_F:
   name: null
   value_transform: { round: 1 }
   object_suffix: F
+
+# Numbered probes in Fahrenheit. Two sources emit these keys:
+#   - decoders that report °F natively (EN2058, Esun-EN2053, Acurite-01185M,
+#     Telldus-FT0385R, Watts-Vision):
+#     https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/en2058.c#L138-L141
+#   - rtl_433's own `-C customary` conversion, which renames every `*_C`
+#     double to `*_F`, so each `temperature_N_C` device above arrives as
+#     `temperature_N_F`:
+#     https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/r_api.c#L871-L883
+# Suffixes follow the existing `temperature_C` -> T / `temperature_F` -> F split.
+temperature_1_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Temperature 1
+  value_transform: { round: 1 }
+  object_suffix: F1
+
+temperature_2_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Temperature 2
+  value_transform: { round: 1 }
+  object_suffix: F2
+
+temperature_3_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Temperature 3
+  value_transform: { round: 1 }
+  object_suffix: F3
+
+temperature_4_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Temperature 4
+  value_transform: { round: 1 }
+  object_suffix: F4
+
+# Fifth probe of the Typhur Sync Gold, plus its `-C customary` form.
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/typhur_sync_gold.c#L90
+temperature_5_C:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°C"
+  state_class: measurement
+  name: Temperature 5
+  value_transform: { round: 1 }
+  object_suffix: T5
+
+temperature_5_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Temperature 5
+  value_transform: { round: 1 }
+  object_suffix: F5
+
+# Ambient (air) temperature of a meat probe, reported next to the food
+# temperature(s). Typhur Sync Gold uses `ambient_C`, ThermoPro TempSpike XR
+# uses `temperature_amb_C`; the `*_F` keys are their `-C customary` forms.
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/typhur_sync_gold.c#L91
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/thermopro_tp86xb.c#L117-L118
+ambient_C:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°C"
+  state_class: measurement
+  name: Ambient temperature
+  value_transform: { round: 1 }
+  object_suffix: T_amb
+
+ambient_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Ambient temperature
+  value_transform: { round: 1 }
+  object_suffix: F_amb
+
+temperature_amb_C:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°C"
+  state_class: measurement
+  name: Ambient temperature
+  value_transform: { round: 1 }
+  object_suffix: T_amb
+
+temperature_amb_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Ambient temperature
+  value_transform: { round: 1 }
+  object_suffix: F_amb
+
+# ThermoPro TempSpike XR internal (food) temperature.
+temperature_int_C:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°C"
+  state_class: measurement
+  name: Internal temperature
+  value_transform: { round: 1 }
+  object_suffix: T_int
+
+temperature_int_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Internal temperature
+  value_transform: { round: 1 }
+  object_suffix: F_int
+
+# TFA 30.3902 / 30.3905 external probe. The key ends in `_ext`, not `_C`, so
+# `-C customary` leaves it alone and there is no Fahrenheit form.
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/tfa_30_390x.c#L177
+temperature_C_ext:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°C"
+  state_class: measurement
+  name: External temperature
+  value_transform: { round: 1 }
+  object_suffix: T_ext
+
+# Thermostat / BBQ target temperature. A documented rtl_433 key ("Thermal set
+# point of a thermostat device in degrees Celsius"); `setpoint_F` is what
+# `-C customary` renames it to. Read-only: this is the setpoint the device
+# reports, not a control.
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/docs/DATA_FORMAT.md
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/danfoss.c#L137
+setpoint_C:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°C"
+  state_class: measurement
+  name: Setpoint
+  value_transform: { round: 1 }
+  object_suffix: setpoint
+
+setpoint_F:
+  platform: sensor
+  device_class: temperature
+  unit_of_measurement: "°F"
+  state_class: measurement
+  name: Setpoint
+  value_transform: { round: 1 }
+  object_suffix: setpoint_F
+
+models:
+  # Oria WA150KM freezer thermometer. The decoder emits a bare `temperature`
+  # key (no unit suffix) holding degrees Celsius; scoped to the model because
+  # the bare key says nothing about the unit on any other device.
+  # https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/oria_wa150km.c#L142
+  Oria-WA150KM:
+    temperature:
+      platform: sensor
+      device_class: temperature
+      unit_of_measurement: "°C"
+      state_class: measurement
+      name: null
+      value_transform: { round: 1 }
+      object_suffix: T

@@ -100,3 +100,37 @@ wind_dir_deg:
   name: Wind direction
   value_transform: { float: true }
   object_suffix: WD
+
+# Gust speed in mph: emitted natively by Hideki-Wind, and what `-C customary`
+# renames `wind_max_km_h` / `wind_max_m_s` to. A documented rtl_433 key.
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/hideki.c#L183
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/r_api.c#L884-L903
+wind_max_mi_h:
+  platform: sensor
+  device_class: wind_speed
+  unit_of_measurement: mph
+  state_class: measurement
+  name: Gust speed
+  value_transform: { float: true }
+  object_suffix: GS
+
+# LaCrosse TX22U-IT names its gust field `wind_gust_km_h` rather than
+# `wind_max_km_h`; `wind_gust_mi_h` is its `-C customary` form.
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/lacrosse_tx22uit.c#L208
+wind_gust_km_h:
+  platform: sensor
+  device_class: wind_speed
+  unit_of_measurement: km/h
+  state_class: measurement
+  name: Gust speed
+  value_transform: { float: true }
+  object_suffix: GS
+
+wind_gust_mi_h:
+  platform: sensor
+  device_class: wind_speed
+  unit_of_measurement: mph
+  state_class: measurement
+  name: Gust speed
+  value_transform: { float: true }
+  object_suffix: GS

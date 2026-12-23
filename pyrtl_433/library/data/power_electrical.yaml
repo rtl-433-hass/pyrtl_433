@@ -221,3 +221,98 @@ encoder_tamper:
   entity_category: diagnostic
   enabled_by_default: false
   object_suffix: enctamper
+
+# Battery voltage in volts (diagnostic). The documented rtl_433 key for a
+# sensor's own battery ("Battery level in Volts"); `battery_mV` above is the
+# older spelling.
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/docs/DATA_FORMAT.md
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/ambientweather_wh31e.c#L336
+battery_V:
+  platform: sensor
+  device_class: voltage
+  unit_of_measurement: V
+  state_class: measurement
+  name: Battery voltage
+  value_transform: { float: true }
+  entity_category: diagnostic
+  object_suffix: battery_V
+
+# Mains frequency (Revolt NC-5462 energy meter).
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/revolt_nc5462.c#L91
+frequency_Hz:
+  platform: sensor
+  device_class: frequency
+  unit_of_measurement: Hz
+  state_class: measurement
+  name: null
+  value_transform: { float: true }
+  object_suffix: Hz
+
+# Per-clamp current (Clipsal CMR113, three clamps).
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/cmr113.c#L102-L104
+current_1_A:
+  platform: sensor
+  device_class: current
+  unit_of_measurement: A
+  state_class: measurement
+  name: Current 1
+  value_transform: { float: true }
+  object_suffix: A1
+
+current_2_A:
+  platform: sensor
+  device_class: current
+  unit_of_measurement: A
+  state_class: measurement
+  name: Current 2
+  value_transform: { float: true }
+  object_suffix: A2
+
+current_3_A:
+  platform: sensor
+  device_class: current
+  unit_of_measurement: A
+  state_class: measurement
+  name: Current 3
+  value_transform: { float: true }
+  object_suffix: A3
+
+# Per-clamp power. CurrentCost TX / EnviR number their clamps 0-2, Oregon
+# CM180i numbers them 1-3.
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/current_cost.c#L85-L87
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/oregon_scientific.c#L976-L978
+power0_W:
+  platform: sensor
+  device_class: power
+  unit_of_measurement: W
+  state_class: measurement
+  name: Power 0
+  value_transform: { float: true }
+  object_suffix: watts0
+
+power1_W:
+  platform: sensor
+  device_class: power
+  unit_of_measurement: W
+  state_class: measurement
+  name: Power 1
+  value_transform: { float: true }
+  object_suffix: watts1
+
+power2_W:
+  platform: sensor
+  device_class: power
+  unit_of_measurement: W
+  state_class: measurement
+  name: Power 2
+  value_transform: { float: true }
+  object_suffix: watts2
+
+power3_W:
+  platform: sensor
+  device_class: power
+  unit_of_measurement: W
+  state_class: measurement
+  name: Power 3
+  value_transform: { float: true }
+  object_suffix: watts3

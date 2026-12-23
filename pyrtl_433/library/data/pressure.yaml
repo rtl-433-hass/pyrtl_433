@@ -20,3 +20,29 @@ pressure_kPa:
   name: null
   value_transform: { float: true }
   object_suffix: P
+
+# Tyre pressure in PSI: emitted natively by several TPMS decoders (Ford,
+# Honda/TRW, Kia, Mercedes-Benz, Nissan, Toyota, Schrader), and what
+# `-C customary` renames every `pressure_kPa` to.
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/tpms_ford.c#L156
+#   https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/r_api.c#L934-L943
+pressure_PSI:
+  platform: sensor
+  device_class: pressure
+  unit_of_measurement: psi
+  state_class: measurement
+  name: null
+  value_transform: { float: true }
+  object_suffix: P
+
+# No decoder emits inHg natively; this is what `-C customary` renames every
+# `pressure_hPa` to.
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/r_api.c#L924-L933
+pressure_inHg:
+  platform: sensor
+  device_class: pressure
+  unit_of_measurement: inHg
+  state_class: measurement
+  name: null
+  value_transform: { float: true }
+  object_suffix: P

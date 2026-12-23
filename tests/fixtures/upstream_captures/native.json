@@ -1,0 +1,179 @@
+[
+  {
+    "time": "@0.221040s",
+    "model": "EN2058",
+    "id": 5521900,
+    "temperature_1_F": 259.0,
+    "temperature_3_F": 104.0,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.146848s",
+    "model": "EN2058",
+    "id": 5521900,
+    "temperature_1_F": 259.0,
+    "temperature_2_F": 87.0,
+    "temperature_3_F": 112.0,
+    "temperature_4_F": 173.0,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.004100s",
+    "model": "Esun-EN2053",
+    "temperature_1_F": 73,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.021084s",
+    "model": "Typhur-SyncGold",
+    "id": 6402304,
+    "battery_V": 2.57,
+    "temperature_1_C": 78.73,
+    "temperature_2_C": 72.81,
+    "temperature_3_C": 73.71,
+    "temperature_4_C": 74.22,
+    "temperature_5_C": 74.63,
+    "ambient_C": 103.7,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.139808s",
+    "model": "ThermoPro-TempSpikeXR",
+    "id": 138,
+    "temperature_int_C": 31.9,
+    "temperature_amb_C": 32.3,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.076284s",
+    "model": "Oria-WA150KM",
+    "id": 196,
+    "channel": 1,
+    "temperature": 22.9,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.196688s",
+    "model": "Danfoss-CFR",
+    "id": 4382,
+    "temperature_C": 26.852,
+    "setpoint_C": 5.941,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.064406s",
+    "model": "Watts-WFHTRF",
+    "id": 28082,
+    "temperature_C": 26.2,
+    "setpoint_C": 22.1,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.268032s",
+    "model": "Hideki-Wind",
+    "id": 2,
+    "channel": 4,
+    "battery_ok": 1,
+    "temperature_C": 17.5,
+    "wind_avg_mi_h": 0.0,
+    "wind_max_mi_h": 0.0,
+    "wind_dir_deg": 315.0,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.204216s",
+    "model": "LaCrosse-TX22UIT",
+    "id": 164,
+    "temperature_C": 32.6,
+    "humidity": 24,
+    "rain_mm": 0.0,
+    "wind_avg_km_h": 25.4,
+    "wind_gust_km_h": 51.0,
+    "wind_dir_deg": 0,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.184300s",
+    "model": "Ford",
+    "type": "TPMS",
+    "id": "45bb320f",
+    "pressure_PSI": 26.5,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.214176s",
+    "model": "Toyota",
+    "type": "TPMS",
+    "id": "f0d5aee3",
+    "pressure_PSI": 34.25,
+    "temperature_C": 29.0,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.301188s",
+    "model": "Fineoffset-WHx080",
+    "subtype": 2,
+    "uv_index": 5,
+    "lux": 90240.0,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.007724s",
+    "model": "Fineoffset-WH52",
+    "id": "0058ac",
+    "temperature_C": 20.4,
+    "moisture": 44,
+    "conductivity_uS_cm": 106.758,
+    "battery_ok": 0.933,
+    "battery_mV": 1580,
+    "boost": 0,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.145080s",
+    "model": "EcoWitt-WH40",
+    "id": 52591,
+    "battery_V": 1.6,
+    "battery_ok": 1.0,
+    "rain_mm": 0.0,
+    "mic": "CRC"
+  },
+  {
+    "time": "@0.003888s",
+    "model": "BM5-v2",
+    "id": 15815861,
+    "health_pct": 75,
+    "charge_pct": 100,
+    "temperature_C": 22.0,
+    "battery_V": 12.901,
+    "starting_V": 8.877,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.968304s",
+    "model": "Revolt-NC5462",
+    "id": 545,
+    "voltage_V": 233,
+    "current_A": 0.31,
+    "frequency_Hz": 50,
+    "power_W": 65.4,
+    "energy_kWh": 307.13,
+    "button": 1,
+    "mic": "CHECKSUM"
+  },
+  {
+    "time": "@0.115788s",
+    "model": "Clipsal-CMR113",
+    "current_1_A": 0.0,
+    "current_2_A": 4.0,
+    "current_3_A": 0.0
+  },
+  {
+    "time": "@0.144844s",
+    "model": "CurrentCost-TX",
+    "id": 3447,
+    "power0_W": 2352,
+    "power1_W": 0,
+    "power2_W": 0
+  }
+]
