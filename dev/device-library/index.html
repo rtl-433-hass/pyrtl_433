@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -564,6 +564,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#simplisafe-contacts-key-fobs-and-keypads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimpliSafe: contacts, key fobs and keypads
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -868,6 +879,17 @@
     <span class="md-ellipsis">
       
         Granularity floor: model, not device
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simplisafe-contacts-key-fobs-and-keypads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimpliSafe: contacts, key fobs and keypads
       
     </span>
   </a>
@@ -1294,15 +1316,10 @@ default (10 minutes, say) for periodic ones. An empty <code>event_driven_keys</c
 failed or empty library load — classifies everything as periodic rather than
 pinning every device to never-expire.</p>
 <div class="admonition warning">
-<p class="admonition-title">The classification is per field key, not per model</p>
-<p><code>event_driven_field_keys</code> returns bare field keys, and <code>is_event_driven</code>
-matches on them with no model. A <strong>model-scoped</strong> entry that is
-<code>event_driven: true</code> or <code>platform: event</code> therefore marks that field
-event-driven for <em>every</em> model that emits it. For a generic name such as
-<code>state</code>, <code>event</code> or <code>water</code>, that pins unrelated periodic devices (TPMS,
-thermostats, temperature probes) to never-expire. Only flag a model-scoped
-field event-driven when no other decoder emits that key; <code>security.yaml</code>
-leaves its generic fields periodic for this reason.</p>
+<p class="admonition-title">Omitting <code>model</code> ignores model-scoped entries</p>
+<p>Without <code>model</code>, a device whose only event-driven field is model-scoped
+(SimpliSafe's <code>state</code>, for example) is classified as periodic and expires
+between transmissions.</p>
 </div>
 <p>Diagnostic fields such as <code>battery_ok</code> do not decide the class on their own: if a
 device <em>also</em> has an event-driven field, the whole device is event-driven, so its
@@ -1425,13 +1442,29 @@ at all — a field categorized <code>diagnostic</code> that is actually a device
 entity cannot be recategorized by the person running it. Weight the two
 accordingly when choosing a default: see the security-sensor loop bits in
 <code>binary_states.yaml</code> for the worked case.</p>
+<h3 id="simplisafe-contacts-key-fobs-and-keypads">SimpliSafe: contacts, key fobs and keypads<a class="headerlink" href="#simplisafe-contacts-key-fobs-and-keypads" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Door and window sensors</strong> (<code>SimpliSafe-Sensor</code>) get an opening binary sensor
+  from <code>state</code>: <code>1</code> is open, <code>2</code> is closed.</li>
+<li><strong>Key fobs show up as a contact too.</strong> They transmit under the same model, with
+  nothing to tell them apart: <em>panic</em> reads as open, <em>arm away</em> as closed, and
+  <em>alarm off</em> (<code>state: 3</code>) as unknown. Disable that entity if you don't want it.</li>
+<li><strong>Any other <code>state</code> value is unknown</strong>, since it is neither open nor closed.</li>
+<li><strong>Keypads (<code>SimpliSafe-Keypad</code>) get no entity for what they send.</strong> Their only
+  payload field, <code>extradata</code>, carries the disarm PIN in plain text whenever
+  someone types it, so the library skips the field and a user override cannot map
+  it. This also means arm and panic presses on the keypad are not available. The
+  PIN is still visible in rtl_433's own output.</li>
+</ul>
 <h2 id="the-skip-keys-file">The skip-keys file<a class="headerlink" href="#the-skip-keys-file" title="Permanent link">&para;</a></h2>
 <p><code>_skip_keys.yaml</code> lists fields that must never produce an entity — device
 identity (<code>model</code>, <code>id</code>, <code>channel</code>, <code>subtype</code>, <code>type</code>, and SCMplus's duplicate
 <code>EndpointID</code>), message bookkeeping (<code>mic</code>, <code>mod</code>, <code>sequence_num</code>,
-<code>message_type</code>, <code>exception</code>, <code>raw_msg</code>, Interlogix's <code>raw_message</code>, SCMplus's
-<code>PacketCRC</code>), and the secondary radio-tuning fields (<code>freq1</code>, <code>freq2</code>, <code>protocol</code>). The primary per-event <code>freq</code> is <strong>not</strong> skipped — it is
-mapped in <code>misc.yaml</code> to a diagnostic Frequency sensor (disabled by default)
+<code>seq</code>, <code>message_type</code>, <code>exception</code>, <code>raw_msg</code>, Interlogix's <code>raw_message</code>,
+SCMplus's <code>PacketCRC</code>), SimpliSafe's <code>extradata</code> (it can contain the
+<a href="#simplisafe-contacts-key-fobs-and-keypads">keypad PIN</a>), and the secondary
+radio-tuning fields (<code>freq1</code>, <code>freq2</code>, <code>protocol</code>). The primary per-event <code>freq</code>
+is <strong>not</strong> skipped — it is mapped in <code>misc.yaml</code> to a diagnostic Frequency sensor (disabled by default)
 alongside <code>rssi</code>, <code>snr</code>, and <code>noise</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">skip_keys</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">type</span>
@@ -1517,7 +1550,7 @@ entry for a matching model.</p>
 ├── power_electrical.yaml   # power, energy, current, voltage, consumption
 ├── pressure.yaml           # barometric pressure
 ├── rain.yaml               # rain total / rate
-├── security.yaml           # model-scoped: Kerui, Interlogix, Yale HSA
+├── security.yaml           # model-scoped: Kerui, Interlogix, Yale HSA, SimpliSafe
 ├── temperature.yaml        # temperature variants
 └── wind.yaml               # wind speed / gust / direction
 </code></pre></div>
