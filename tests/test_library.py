@@ -1001,12 +1001,14 @@ def test_load_library_defaults_to_the_packaged_data_directory(library):
     assert set(registry.flat) == expected_keys
     assert len(registry.flat) == len(expected_keys) >= 60
 
-    # The shipped skip list is identity/transport data only, and is stable.
+    # The shipped skip list is identity/transport data, plus `extradata` for
+    # privacy (SimpliSafe keypad PIN), and is stable.
     assert skip_keys == {
         "EndpointID",
         "PacketCRC",
         "channel",
         "exception",
+        "extradata",
         "freq1",
         "freq2",
         "id",
@@ -1017,6 +1019,7 @@ def test_load_library_defaults_to_the_packaged_data_directory(library):
         "protocol",
         "raw_message",
         "raw_msg",
+        "seq",
         "sequence_num",
         "subtype",
         "type",
@@ -1024,7 +1027,7 @@ def test_load_library_defaults_to_the_packaged_data_directory(library):
 
 
 # --------------------------------------------------------------------------- #
-# Security decoders: Kerui, Interlogix, Yale HSA (data/security.yaml).         #
+# Security decoders: Kerui, Interlogix, Yale, SimpliSafe (data/security.yaml). #
 # Emitted values are from rtl_433 a1794a042eef0d723c298ec95139687cb61f3e06.    #
 # --------------------------------------------------------------------------- #
 
@@ -1160,12 +1163,12 @@ def test_yale_hsa_fields_are_raw_sensors(library):
 
 
 def test_generic_security_fields_do_not_mark_devices_event_driven(library):
-    """Event-driven classification is per field key, with no model.
+    """No generic security field is event-driven in the global table.
 
-    A model-scoped ``event_driven`` / ``platform: event`` entry on a generic key
-    would pin every other emitter of that key (TPMS ``state``, Acurite and
-    Vaillant ``water``, Govee ``event``) to never-expire. Only ``opened``, whose
-    sole emitter is Kerui, may join the set.
+    A global ``event_driven`` / ``platform: event`` entry on a generic key would
+    pin every emitter of that key (TPMS ``state``, Acurite and Vaillant
+    ``water``, Govee ``event``) to never-expire. Only ``opened``, whose sole
+    emitter is Kerui, may join the set.
     """
     registry, _ = library
     keys = event_driven_field_keys(registry)
@@ -1184,3 +1187,53 @@ def test_generic_security_fields_do_not_mark_devices_event_driven(library):
         "switch5",
     ):
         assert field_key not in keys, field_key
+
+
+def test_simplisafe_state_is_a_two_state_contact(library):
+    """SimpliSafe ``state`` is 1 = open, 2 = closed; anything else is unknown."""
+    registry, _ = library
+
+    state = lookup("state", "SimpliSafe-Sensor", registry=registry)
+    assert state is not None
+    assert state.platform == "binary_sensor"
+    assert state.device_class == "opening"
+    assert state.entity_category is None
+    assert state.object_suffix == "opening"
+    assert state.force_update is True
+    assert state.clear_delay is None
+    assert apply_transform(state, 1) is True
+    assert apply_transform(state, 2) is False
+    # 3 is the key fob's "alarm off"; 0 must not be taken for "off".
+    assert apply_transform(state, 3) is None
+    assert apply_transform(state, 0) is None
+
+
+def test_simplisafe_contact_is_event_driven_for_its_model_only(library):
+    """The scoped ``state`` flag must not leak to periodic ``state`` emitters."""
+    registry, _ = library
+
+    assert "state" in event_driven_field_keys(registry, model="SimpliSafe-Sensor")
+    for model in ("Yale-HSA", "Kerui-Security", "Honeywell-CM921"):
+        assert "state" not in event_driven_field_keys(registry, model=model), model
+
+
+def test_simplisafe_keypad_pin_never_reaches_fields(library, load_fixture):
+    """The skip list drops the keypad's plain-text disarm PIN from ``fields``."""
+    registry, skip_keys = library
+    keypad = [
+        event
+        for event in load_fixture("simplisafe.json")
+        if event["model"] == "SimpliSafe-Keypad"
+    ]
+    # Guard against a vacuous pass: the capture must contain the PIN message.
+    assert any("Disarm Pin" in event["extradata"] for event in keypad)
+
+    for event in keypad:
+        assert set(normalize(event, skip_keys).fields) == {"time"}
+    assert lookup("extradata", "SimpliSafe-Keypad", registry=registry) is None
+
+    # A user override that maps the field does not bring it back.
+    override = {"extradata": {"platform": "sensor", "object_suffix": "extradata"}}
+    _, merged_skips = merge_overrides(registry, skip_keys, override)
+    for event in keypad:
+        assert set(normalize(event, merged_skips).fields) == {"time"}

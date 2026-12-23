@@ -6,20 +6,11 @@
 # only has meaning for this one protocol. Source references are pinned to
 # rtl_433 commit a1794a042eef0d723c298ec95139687cb61f3e06.
 #
-# Availability caveat -- why nothing below is `event_driven` or
-# `platform: event`:
-#
-#   `event_driven_field_keys()` returns bare field keys and
-#   `availability.is_event_driven()` matches on them with no model, so a
-#   model-scoped `event_driven: true` (or `platform: event`) entry marks the
-#   field event-driven for EVERY model that emits it. Marking Kerui's `water`
-#   that way would pin the periodic Acurite-00275rm/00276rm and Vaillant
-#   VRT340f to never-expire; Kerui `state` or Yale `event` would do the same to
-#   TPMS sensors, the Honeywell CM921 thermostat, Govee sensors and others.
-#   A silently stale entity is worse than one that goes unavailable between
-#   transmissions, so these fields stay periodic until classification is
-#   model-aware. Kerui contacts and PIRs are still event-driven through the
-#   global `opened` / `motion` entries.
+# Availability: `event_driven_field_keys(registry, model=...)` is model-aware, so
+# a model-scoped `event_driven: true` affects only the model it is keyed under,
+# even for a generic field name like `state`. The Kerui, Interlogix and Yale
+# entries below predate that and stay periodic; Kerui contacts and PIRs are
+# event-driven anyway through the global `opened` / `motion` entries.
 
 models:
   # --- Kerui PIR / contact / water sensor ------------------------------------
@@ -178,3 +169,27 @@ models:
       entity_category: diagnostic
       enabled_by_default: false
       object_suffix: stype
+
+  # --- SimpliSafe --------------------------------------------------------------
+  # https://github.com/merbanan/rtl_433/blob/a1794a042eef0d723c298ec95139687cb61f3e06/src/devices/simplisafe.c#L69-L92
+  #
+  # `state` is the raw command byte: 1 = open, 2 = closed, 3 = "Alarm Off". The
+  # key fob reports under this same model with nothing to tell it apart, so a
+  # fob also becomes a contact: panic = 1 (open), arm away = 2 (closed). Its
+  # alarm off (3), like any other value, matches neither token and is unknown.
+  # The contact is the default because that is what `state` means on the
+  # sensors, and a fob's entity can simply be disabled.
+  #
+  # There is deliberately no `SimpliSafe-Keypad` block: its only payload is
+  # `extradata`, which carries the disarm PIN (see _skip_keys.yaml).
+  SimpliSafe-Sensor:
+    state:
+      platform: binary_sensor
+      device_class: opening
+      unit_of_measurement: null
+      state_class: null
+      name: null
+      payload: { on: "1", off: "2" }
+      force_update: true
+      object_suffix: opening
+      event_driven: true

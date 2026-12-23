@@ -46,3 +46,15 @@ skip_keys:
   # its only emitter in src/devices (insteon.c has it commented out).
   #   https://github.com/merbanan/rtl_433/blob/a1794a042eef0d723c298ec95139687cb61f3e06/src/devices/interlogix.c#L192-L193
   - raw_message
+  # Sequence / repeat counter, like `sequence_num`. Every emitter in
+  # src/devices uses it that way: SimpliSafe, LaCrosse TH3 / BreezePro / R1 /
+  # WR1, WT450 and ELV EM1000.
+  - seq
+  # PRIVACY -- do not map this field. SimpliSafe keypads send the household's
+  # disarm PIN in it as plain text ("Disarm Pin: 1234"), and an entity's value
+  # would be recorded in history. An `event_map` is no protection: values not in
+  # the map pass through verbatim. Skipping also keeps it out of
+  # `NormalizedEvent.fields`, and so out of the client's debug log. SimpliSafe is
+  # its only emitter in src/devices, and on sensors it only restates `state`.
+  #   https://github.com/merbanan/rtl_433/blob/a1794a042eef0d723c298ec95139687cb61f3e06/src/devices/simplisafe.c#L101-L128
+  - extradata
