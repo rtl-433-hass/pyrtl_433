@@ -1548,7 +1548,7 @@ entry for a matching model.</p>
 ├── light_uv.yaml           # illuminance, UV
 ├── misc.yaml               # battery %, timestamp, signal, lightning
 ├── power_electrical.yaml   # power, energy, current, voltage, consumption
-├── pressure.yaml           # barometric pressure
+├── pressure.yaml           # barometric and tyre pressure
 ├── rain.yaml               # rain total / rate
 ├── security.yaml           # model-scoped: Kerui, Interlogix, Yale HSA, SimpliSafe
 ├── temperature.yaml        # temperature variants
@@ -1581,6 +1581,12 @@ library instead of the packaged one; the schema is identical.</p>
    mapping. Leave <code>unit_of_measurement</code> / <code>state_class</code> <code>null</code>.</li>
 <li>Choose a short, <strong>stable</strong> <code>object_suffix</code>, unique among the fields a
    single device emits.</li>
+<li>If the key ends in a unit rtl_433 converts (<code>_C</code>, <code>_F</code>, <code>_km_h</code>, <code>_m_s</code>,
+   <code>_mi_h</code>, <code>_mm</code>, <code>_in</code>, <code>_hPa</code>, <code>_inHg</code>, <code>_kPa</code>, <code>_PSI</code>), add the other
+   spelling too. rtl_433's <code>-C customary</code> / <code>-C si</code> option renames the key
+   along with the value (<code>temperature_1_C</code> arrives as <code>temperature_1_F</code>), so
+   a mapping for only one spelling loses the sensor in the other mode.
+   <code>tests/test_library_units.py</code> fails until both exist.</li>
 </ul>
 </li>
 <li><strong>Add a fixture</strong> under <code>tests/fixtures/</code> with a real event from your device.
