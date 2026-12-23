@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/rtl-433-hass/pyrtl_433/compare/v0.5.0...v0.6.0) (2026-12-23)
+
+
+### Features
+
+* **library:** map SimpliSafe contact sensors ([#99](https://github.com/rtl-433-hass/pyrtl_433/issues/99)) ([cba9c10](https://github.com/rtl-433-hass/pyrtl_433/commit/cba9c10b3a6aa9ff647fb7a3cd771a2ae26d7eb2))
+* **library:** map unit-converted and unit-suffixed upstream fields ([#100](https://github.com/rtl-433-hass/pyrtl_433/issues/100)) ([e0b1b6b](https://github.com/rtl-433-hass/pyrtl_433/commit/e0b1b6bbcff6ac6a99051ba5c7accaf4a3f54d40))
+
 ## [0.5.0](https://github.com/rtl-433-hass/pyrtl_433/compare/v0.4.1...v0.5.0) (2026-11-14)
 
 
