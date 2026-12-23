@@ -92,3 +92,15 @@ boost:
   value_transform: { int: true }
   entity_category: diagnostic
   object_suffix: boost
+
+# Soil electrical conductivity (Ecowitt WH52). Same descriptor as the upstream
+# `rtl_433_mqtt_hass.py` table.
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/fineoffset_wh52.c#L180
+conductivity_uS_cm:
+  platform: sensor
+  device_class: conductivity
+  unit_of_measurement: "µS/cm"
+  state_class: measurement
+  name: null
+  value_transform: { float: true }
+  object_suffix: EC

@@ -133,3 +133,44 @@ motion:
   clear_delay: 90
   object_suffix: motion
   event_driven: true
+
+models:
+  # BM5 v2.0 car-battery monitor. Everything it reports describes the 12 V
+  # battery it is clamped to, so `battery_V` is the main reading here rather
+  # than a diagnostic of the sensor's own cell, and the percentage keys are
+  # scoped to the model because `charge_pct` / `health_pct` name no subject on
+  # their own.
+  # https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/bm5.c#L133-L139
+  BM5-v2:
+    battery_V:
+      platform: sensor
+      device_class: voltage
+      unit_of_measurement: V
+      state_class: measurement
+      name: null
+      value_transform: { float: true }
+      object_suffix: battery_V
+    starting_V:
+      platform: sensor
+      device_class: voltage
+      unit_of_measurement: V
+      state_class: measurement
+      name: Starting voltage
+      value_transform: { float: true }
+      object_suffix: starting_V
+    charge_pct:
+      platform: sensor
+      device_class: battery
+      unit_of_measurement: "%"
+      state_class: measurement
+      name: null
+      value_transform: { float: true }
+      object_suffix: charge
+    health_pct:
+      platform: sensor
+      device_class: null
+      unit_of_measurement: "%"
+      state_class: measurement
+      name: State of health
+      value_transform: { float: true }
+      object_suffix: health

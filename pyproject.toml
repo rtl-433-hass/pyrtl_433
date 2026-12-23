@@ -174,3 +174,9 @@ escalate_paths = ["pyproject.toml", "tests/conftest.py", "uv.lock"]
     "library/_overrides.py",
     "library/_transform.py",
 ]
+# Asserts over the shipped YAML through ``load_library`` / ``lookup`` only.
+"tests/test_library_units.py" = [
+    "library/__init__.py",
+    "library/_loader.py",
+    "library/_model.py",
+]

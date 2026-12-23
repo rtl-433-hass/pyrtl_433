@@ -38,3 +38,14 @@ uvi:
   name: UV index
   value_transform: { round: 1 }
   object_suffix: uvi
+
+# Fine Offset WH1080/WH3080 UV sensor spells the UV index `uv_index`.
+# https://github.com/merbanan/rtl_433/blob/c7b4bc9a4bd333b304b8cf8f92625f74a63ae9de/src/devices/fineoffset_wh1080.c#L300
+uv_index:
+  platform: sensor
+  device_class: null
+  unit_of_measurement: UV Index
+  state_class: measurement
+  name: UV index
+  value_transform: { round: 1 }
+  object_suffix: uvi
